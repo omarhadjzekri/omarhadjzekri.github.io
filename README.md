@@ -1,6 +1,6 @@
 # Netrunner OS — portfolio d'Omar Hadj Zekri
 
-**En ligne : <https://omar081206.github.io/>** — publié automatiquement par GitHub Actions (`.github/workflows/deploy.yml`) à chaque push sur `main`.
+**En ligne : <https://omarhadjzekri.github.io/>** — publié automatiquement par GitHub Actions (`.github/workflows/deploy.yml`) à chaque push sur `main`.
 
 Bureau interactif façon Cyberpunk 2077 : fenêtres, terminal, version téléphone.
 HTML, CSS et JavaScript vanilla (modules ES), CSS en BEM, architecture MVC calquée

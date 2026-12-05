@@ -42,7 +42,7 @@ const PROJETS = {
     technos: ["HTML", "Tailwind CSS", "JavaScript", "PHP", "MySQL", "Playwright", "Figma"],
     liens: {
       maquette: "https://www.figma.com/design/Kf8f0uZp5iU3VRt0FCPgcw/SA%C3%A9-3.01---Maquettes-PlayStation",
-      code: "https://github.com/Omar081206/SAE301-PlayStation",
+      code: "https://github.com/omarhadjzekri/SAE301-PlayStation",
     },
     libellesLiens: { code: { libelle: "Voir le code", nom: "dépôt GitHub" } },
   },
@@ -79,7 +79,7 @@ const PROJETS = {
     technos: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Looping", "GitHub"],
     liens: {
       maquette: "https://hadjzekri-sae203.mmi-limoges.fr/It%C3%A9ration%20surprise/",
-      code: "https://github.com/Omar081206/SAE2.03-Hadjzekri",
+      code: "https://github.com/omarhadjzekri/SAE2.03-Hadjzekri",
     },
     libellesLiens: {
       maquette: { libelle: "Voir le site", nom: "site en ligne" },

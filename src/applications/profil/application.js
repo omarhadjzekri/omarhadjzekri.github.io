@@ -22,7 +22,7 @@ V.createContenu = function (actions) {
   let profil = ProfilData.lire();
   let fragment = htmlToFragment(
     genericRenderer(template, {
-      prenom: profil.prenom,
+      nomComplet: profil.nomComplet,
       presentation: profil.presentation,
       disponibilite: profil.disponibilite,
       cv: profil.cv,

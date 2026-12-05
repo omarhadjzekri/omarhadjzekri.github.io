@@ -5,6 +5,7 @@
 
 const PROFIL = {
   prenom: "Omar",
+  nomComplet: "Omar Hadj Zekri",
   accroche: "Étudiant BUT MMI 2e année · développeur web · cherche un stage dès avril 2027",
   presentation:
     "Étudiant en BUT MMI à Limoges, parcours développement web. Je conçois des interfaces et je les code, de la maquette Figma à la mise en ligne.",
@@ -20,7 +21,7 @@ const PROFIL = {
     url: "https://www.linkedin.com/in/omar-hadj-zekri-a64a69398/",
     texte: "linkedin.com/in/omar-hadj-zekri-a64a69398",
   },
-  github: { url: "https://github.com/Omar081206", texte: "github.com/Omar081206" },
+  github: { url: "https://github.com/omarhadjzekri", texte: "github.com/omarhadjzekri" },
   // Fichier à déposer dans public/ (version sans téléphone ni adresse)
   cv: "cv-omar-hadj-zekri.pdf",
   credits:
