@@ -74,12 +74,29 @@ src/
 
 ## Modifier un contenu
 
-| Pour… | Fichier |
+**Sans code : interface d'administration Pages CMS** (<https://app.pagescms.org>, configuration
+`.pages.yml`). Formulaires « Mon profil », « Mes projets », « Mes compétences » et une
+médiathèque pour les captures. Chaque « Enregistrer » crée un commit sur `main` et relance la
+publication. Un contenu invalide (champ obligatoire vide, image supprimée, lien non https,
+compétence liée à un projet inexistant…) fait échouer la publication avec un message en
+français : le site en ligne ne bouge pas.
+
+| Pour… | Fichier (modifié par Pages CMS) |
 |---|---|
-| texte du profil, mail, liens, CV | `src/data/profil.js` |
-| ajouter un projet | `src/data/projets.js` (+ captures dans `public/img/projets/<clé>/`, + la clé dans un dossier `CATEGORIES`) |
-| compétences | `src/data/competences.js` |
+| texte du profil, mail, liens, CV | `src/data/contenu/profil.json` |
+| projets (ordre, dossier, captures) | `src/data/contenu/projets.json` (+ captures dans `public/img/projets/`) |
+| compétences | `src/data/contenu/competences.json` |
 | couleurs, polices | `src/styles/variables.css` |
+
+`npm run build` enchaîne : vérification du contenu (`scripts/verifier-contenu.mjs`), build Vite,
+réduction des grandes images (`scripts/optimiser-images.mjs`, 2000 px max, EXIF/GPS retirés),
+`.htaccess` et CSP (`scripts/preparer-hebergement.mjs`). `npm test` : 18 tests de la chaîne.
+
+## Publication
+
+`.github/workflows/deploy.yml` publie sur GitHub Pages et, si les secrets FTP sont renseignés,
+chez OVH (hébergement gratuit lié au domaine) par FTP, en n'envoyant que les fichiers modifiés.
+Essai à blanc tant que la variable `FTP_DRY_RUN` ne vaut pas `false`. Détails en tête du fichier.
 
 Un projet ajouté apparaît aussi dans l'explorateur, les compétences liées et le
 terminal (`projets/<dossier>/<clé>.md`) sans autre modification.

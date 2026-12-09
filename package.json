@@ -6,10 +6,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "verifier": "node scripts/verifier-contenu.mjs",
+    "prebuild": "node scripts/verifier-contenu.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "postbuild": "node scripts/optimiser-images.mjs dist && node scripts/preparer-hebergement.mjs dist",
+    "preview": "vite preview",
+    "test": "node --test scripts/tests/*.test.mjs"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "vite": "^8.3.8"
   }
 }

@@ -1,11 +1,27 @@
-# Publie le portfolio sur GitHub Pages à chaque push sur main :
-# installation, build Vite (dist/), puis déploiement.
-name: Déployer sur GitHub Pages
+# Publie le portfolio à chaque push sur main (donc à chaque « Enregistrer » dans Pages CMS) :
+# vérification du contenu + tests, build Vite (dist/), validation W3C (vnu), puis
+#   1. GitHub Pages (comme avant) ;
+#   2. OVH par FTP, seulement les fichiers modifiés, si les secrets FTP sont renseignés.
+# Un contenu invalide arrête tout : rien n'est publié, les sites en ligne ne bougent pas.
+#
+# Secrets (Settings → Secrets and variables → Actions → Secrets) : FTP_SERVER, FTP_USERNAME,
+#   FTP_PASSWORD, FTP_DIR (dossier distant terminé par « / » : /www/ chez OVH).
+# Variables (même écran, onglet Variables), toutes facultatives :
+#   FTP_DRY_RUN  « false » pour envoyer vraiment à chaque push. Absente = essai à blanc.
+#   FTP_PROTOCOL ftp (défaut), ftps ou ftps-legacy.   FTP_PORT  21 par défaut.
+#   SITE_URL     https://www.domaine.fr (seulement quand le SSL OVH est actif).
+#   INDEXER      « non » pour interdire l'indexation par Google.
+name: Déployer (GitHub Pages + OVH)
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      envoi_reel:
+        description: "OVH : envoyer vraiment (sinon essai à blanc, rien n'est modifié sur le serveur)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,12 +29,16 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: publication
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      INDEXER: ${{ vars.INDEXER }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,12 +46,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Tests de la chaîne de publication
+        run: npm test
+      - name: Vérifier le contenu et construire
+        run: npm run build
+      - name: Valider HTML, CSS et SVG (vnu)
+        run: |
+          npm install --no-save --no-audit --no-fund vnu-jar@26.11.28
+          find dist -name '*.html' -o -name '*.css' -o -name '*.svg' \
+            | xargs java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css --also-check-svg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Garder dist/ pour l'envoi OVH
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 1
 
-  deploy:
+  github-pages:
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -40,3 +75,56 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  ovh:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Choisir le mode d'envoi
+        id: mode
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          EVENEMENT: ${{ github.event_name }}
+          ENVOI_REEL: ${{ inputs.envoi_reel }}
+          DRY_RUN_VAR: ${{ vars.FTP_DRY_RUN }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::Secrets FTP absents : site publié sur GitHub Pages seulement, rien envoyé chez OVH."
+            echo "envoyer=non" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          case "$FTP_DIR" in
+            */) ;;
+            *) echo "::error::Le secret FTP_DIR doit se terminer par « / » (ex. /www/)."; exit 1 ;;
+          esac
+          if [ "$EVENEMENT" = "workflow_dispatch" ]; then
+            [ "$ENVOI_REEL" = "true" ] && sec=false || sec=true
+          else
+            [ "$DRY_RUN_VAR" = "false" ] && sec=false || sec=true
+          fi
+          echo "envoyer=oui" >> "$GITHUB_OUTPUT"
+          echo "dry_run=$sec" >> "$GITHUB_OUTPUT"
+          if [ "$sec" = "true" ]; then
+            echo "::notice::Essai à blanc : la liste des fichiers est affichée, rien n'est envoyé chez OVH."
+          fi
+      - name: Récupérer dist/
+        if: steps.mode.outputs.envoyer == 'oui'
+        uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Envoyer chez OVH par FTP (seulement les fichiers modifiés)
+        if: steps.mode.outputs.envoyer == 'oui'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          local-dir: ./dist/
+          dry-run: ${{ steps.mode.outputs.dry_run }}
+          log-level: standard
+          timeout: 120000

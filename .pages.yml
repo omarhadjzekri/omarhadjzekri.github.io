@@ -1,0 +1,226 @@
+# Configuration de Pages CMS (https://app.pagescms.org) : l'interface d'administration du portfolio.
+# Chaque « Enregistrer » crée un commit sur main, qui relance la vérification, la construction
+# et la publication (GitHub Pages + OVH si les secrets FTP sont renseignés).
+# Si un contenu est invalide, rien n'est publié : le site en ligne garde l'ancienne version.
+
+media:
+  - name: captures
+    label: Captures des projets
+    input: public/img/projets
+    output: /img/projets
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+
+content:
+  - name: profil
+    label: Mon profil
+    type: file
+    path: src/data/contenu/profil.json
+    fields:
+      - { name: prenom, label: Prénom, type: string, required: true }
+      - { name: nomComplet, label: Nom complet, type: string, required: true }
+      - name: accroche
+        label: Accroche
+        description: "Une ligne sous le nom, sur l'écran d'accueil."
+        type: string
+        required: true
+      - { name: presentation, label: Présentation, type: text, required: true }
+      - name: faits
+        label: Infos rapides
+        description: "Ex. FORMATION → BUT MMI 2e année. Glissez pour changer l'ordre."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{libelle} : {valeur}"
+        fields:
+          - { name: libelle, label: Libellé (en majuscules), type: string, required: true }
+          - { name: valeur, label: Valeur, type: string, required: true }
+      - { name: disponibilite, label: Disponibilité, type: string }
+      - name: mail
+        label: Adresse e-mail
+        type: string
+        required: true
+        pattern:
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          message: "Écrivez une adresse e-mail valide"
+      - name: linkedin
+        label: LinkedIn
+        type: object
+        fields:
+          - { name: url, label: Adresse (https://…), type: string, pattern: { regex: '^$|^https://\S+$', message: "Le lien doit commencer par https://" } }
+          - { name: texte, label: Texte affiché, type: string }
+      - name: github
+        label: GitHub
+        type: object
+        fields:
+          - { name: url, label: Adresse (https://…), type: string, pattern: { regex: '^$|^https://\S+$', message: "Le lien doit commencer par https://" } }
+          - { name: texte, label: Texte affiché, type: string }
+      - name: cv
+        label: Fichier du CV
+        description: "Nom du PDF à la racine de public/ (version publique, sans téléphone ni adresse). Pour le remplacer, envoyez un PDF du même nom dans le dépôt."
+        type: string
+        readonly: true
+      - { name: credits, label: Crédits, type: text }
+
+  - name: projets
+    label: Mes projets
+    type: file
+    path: src/data/contenu/projets.json
+    fields:
+      - name: projets
+        label: Projets
+        description: "L'ordre ici est l'ordre d'affichage dans chaque dossier. Glissez pour le changer."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{nom} ({badge})"
+        fields:
+          - name: cle
+            label: Identifiant
+            description: "Court, en minuscules, sans espace (ex. cc, dr, portfolio-2). Ne pas le changer ensuite : les compétences y font référence."
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z0-9-]{1,20}$'
+              message: "1 à 20 caractères : lettres minuscules, chiffres, tiret"
+          - name: dossier
+            label: Dossier
+            type: select
+            required: true
+            options:
+              values:
+                - { value: sites, label: Sites web }
+                - { value: maquettes, label: Maquettes UI }
+          - { name: nom, label: Nom du projet, type: string, required: true }
+          - { name: badge, label: Badge (ex. SAé 3.01), type: string, required: true }
+          - { name: code, label: Code court (ex. SAé 3.01, FIGMA), type: string, required: true }
+          - { name: type, label: Type (ex. Projet universitaire), type: string, required: true }
+          - { name: annee, label: Année, type: string, required: true, pattern: { regex: '^\d{4}$', message: "Quatre chiffres, ex. 2026" } }
+          - name: icone
+            label: Icône
+            type: select
+            required: true
+            options:
+              values:
+                - { value: i-code, label: Code }
+                - { value: i-brace, label: Accolades }
+                - { value: i-pen, label: Plume (design) }
+                - { value: i-db, label: Base de données }
+                - { value: i-bag, label: Sac (e-commerce) }
+                - { value: i-radar, label: Radar }
+                - { value: i-wave, label: Onde (motion) }
+                - { value: i-ai, label: IA }
+                - { value: i-chart, label: Graphique }
+                - { value: i-term, label: Terminal }
+                - { value: i-folder, label: Dossier }
+                - { value: i-user, label: Personne }
+                - { value: i-mail, label: Courrier }
+                - { value: i-logo, label: Logo du portfolio }
+          - { name: description, label: Description courte, type: string, required: true }
+          - name: meta
+            label: Infos (contexte, rôle, durée…)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{libelle} : {valeur}"
+            fields:
+              - { name: libelle, label: Libellé, type: string, required: true }
+              - { name: valeur, label: Valeur, type: string, required: true }
+          - { name: objectif, label: Objectif, type: text, required: true }
+          - { name: resultat, label: Résultat, type: text, required: true }
+          - { name: etapes, label: Étapes, type: string, list: true }
+          - name: captures
+            label: Captures d'écran
+            description: "JPG, PNG ou WebP. Une grande capture est réduite automatiquement à la publication."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{legende}"
+            fields:
+              - name: src
+                label: Image
+                type: image
+                required: true
+                options:
+                  media: captures
+              - name: legende
+                label: Légende
+                description: "Ce que montre l'image ; aussi lue par les lecteurs d'écran."
+                type: string
+                required: true
+          - { name: technos, label: Technologies, type: string, list: true }
+          - name: liens
+            label: Liens (facultatifs ; un lien vide masque son bouton)
+            type: object
+            fields:
+              - { name: maquette, label: Maquette ou site en ligne (https://…), type: string, pattern: { regex: '^$|^https://\S+$', message: "Le lien doit commencer par https://" } }
+              - { name: code, label: Code source (https://…), type: string, pattern: { regex: '^$|^https://\S+$', message: "Le lien doit commencer par https://" } }
+          - name: libellesLiens
+            label: Textes des boutons (facultatifs)
+            description: "Vide = « Voir la maquette » / « Voir le code »."
+            type: object
+            fields:
+              - name: maquette
+                label: Bouton maquette
+                type: object
+                fields:
+                  - { name: libelle, label: Texte du bouton (ex. Voir le site), type: string }
+                  - { name: nom, label: Nom du lien (ex. site en ligne), type: string }
+              - name: code
+                label: Bouton code
+                type: object
+                fields:
+                  - { name: libelle, label: Texte du bouton, type: string }
+                  - { name: nom, label: Nom du lien, type: string }
+
+  - name: competences
+    label: Mes compétences
+    type: file
+    path: src/data/contenu/competences.json
+    fields:
+      - name: competences
+        label: Compétences
+        description: "Aucun chiffre ni niveau : des savoir-faire, des outils et les projets qui les prouvent."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{nom}"
+        fields:
+          - name: cle
+            label: Identifiant
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z0-9-]{1,20}$'
+              message: "1 à 20 caractères : lettres minuscules, chiffres, tiret"
+          - { name: nom, label: Nom, type: string, required: true }
+          - name: icone
+            label: Icône
+            type: select
+            required: true
+            options:
+              values:
+                - { value: i-code, label: Code }
+                - { value: i-brace, label: Accolades }
+                - { value: i-pen, label: Plume (design) }
+                - { value: i-db, label: Base de données }
+                - { value: i-ai, label: IA }
+                - { value: i-wave, label: Onde (motion) }
+                - { value: i-chart, label: Graphique }
+                - { value: i-term, label: Terminal }
+          - { name: description, label: Description, type: string, required: true }
+          - { name: savoirs, label: Savoir-faire, type: string, list: true }
+          - { name: outils, label: Outils, type: string, list: true }
+          - name: projets
+            label: Projets qui le prouvent
+            description: "Identifiants des projets (ex. cc, st). Un identifiant inconnu bloque la publication avec un message."
+            type: string
+            list: true
