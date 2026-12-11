@@ -53,7 +53,8 @@ jobs:
       - name: Valider HTML, CSS et SVG (vnu)
         run: |
           npm install --no-save --no-audit --no-fund vnu-jar@26.11.28
-          find dist -name '*.html' -o -name '*.css' -o -name '*.svg' \
+          # google*.html : fichier de validation Search Console (texte brut, pas du HTML)
+          find dist \( -name '*.html' ! -name 'google*.html' \) -o -name '*.css' -o -name '*.svg' \
             | xargs java -jar node_modules/vnu-jar/build/dist/vnu.jar --also-check-css --also-check-svg
       - uses: actions/upload-pages-artifact@v3
         with:
