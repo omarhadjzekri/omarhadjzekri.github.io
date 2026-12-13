@@ -55,7 +55,7 @@ function liste(valeur) {
 let profil = lireJson("profil.json", "Mon profil");
 if (profil) {
   let ou = "Mon profil";
-  exiger(profil, { prenom: "Prénom", nomComplet: "Nom complet", accroche: "Accroche", presentation: "Présentation", mail: "Adresse e-mail" }, ou);
+  exiger(profil, { prenom: "Prénom", nomComplet: "Nom complet", presentation: "Présentation", mail: "Adresse e-mail" }, ou);
   if (!vide(profil.mail) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(texte(profil.mail))) erreurs.push(`${ou} : l'adresse e-mail « ${texte(profil.mail)} » n'est pas valide.`);
   for (let reseau of ["linkedin", "github"]) {
     lienHttps(profil[reseau]?.url, ou, reseau === "linkedin" ? "LinkedIn" : "GitHub");

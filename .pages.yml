@@ -22,9 +22,8 @@ content:
       - { name: nomComplet, label: Nom complet, type: string, required: true }
       - name: accroche
         label: Accroche
-        description: "Une ligne sous le nom, sur l'écran d'accueil."
+        description: "Une ligne sous le titre, sur l'écran d'accueil. Vide = pas de ligne."
         type: string
-        required: true
       - { name: presentation, label: Présentation, type: text, required: true }
       - name: faits
         label: Infos rapides

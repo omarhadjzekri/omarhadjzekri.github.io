@@ -9,11 +9,14 @@ let AccueilMobileView = {
   },
 
   /**
-   * @param {{heure: string, date: string, accroche: string}} data
+   * @param {{heure: string, date: string, accroche?: string}} data
    * @returns {DocumentFragment}
    */
   dom: function (data) {
-    return htmlToFragment(AccueilMobileView.html(data));
+    let fragment = htmlToFragment(AccueilMobileView.html(data));
+    // Accroche facultative : sans texte, pas de ligne vide
+    if (!data.accroche) fragment.querySelector(".accueil-mobile__identite").remove();
+    return fragment;
   },
 };
 

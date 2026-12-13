@@ -11,12 +11,14 @@ let AccueilView = {
   },
 
   /**
-   * @param {{accroche: string}} data
+   * @param {{accroche?: string}} data
    * @param {{surOuvrir: (id: string, bouton: HTMLElement) => void}} actions
    * @returns {DocumentFragment}
    */
   dom: function (data, actions) {
     let fragment = htmlToFragment(AccueilView.html(data));
+    // Accroche facultative : sans texte, pas de ligne vide
+    if (!data.accroche) fragment.querySelector(".accueil__identite").remove();
     for (let bouton of fragment.querySelectorAll("[data-ouvrir]")) {
       bouton.addEventListener("click", () => actions.surOuvrir(bouton.getAttribute("data-ouvrir"), bouton));
     }
