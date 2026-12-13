@@ -11,6 +11,7 @@ import templateMeta from "./meta.html?raw";
 import templateEtape from "./etape.html?raw";
 import templateGalerie from "./galerie.html?raw";
 import templateMiniature from "./miniature.html?raw";
+import templateVideo from "./video.html?raw";
 import "./style.css";
 
 /**
@@ -23,7 +24,7 @@ import "./style.css";
 /**
  * @param {string} cle - Projet affiché.
  * @param {{afficherMessage: (texte: string) => void,
- *          agrandir: (captures: Array<{src: string, legende: string}>, index: number) => void}} actions
+ *          agrandir: (captures: Array<{src: string, legende: string, video?: string}>, index: number) => void}} actions
  * @returns {{element: HTMLElement, surTouche: (e: KeyboardEvent) => boolean}}
  */
 export function FicheProjetApplication(cle, actions) {
@@ -117,7 +118,8 @@ export function FicheProjetApplication(cle, actions) {
 
     V.fenetre = FenetreView.dom({ id: "fiche-" + M.cle, titre: p.nom, modificateur: "fenetre--fiche" }, fragment);
     V.fenetre.addEventListener("keydown", function (e) {
-      if (e.target.tagName === "INPUT") {
+      // Champ de saisie, ou vidéo (les flèches y avancent dans la lecture)
+      if (e.target.tagName === "INPUT" || e.target.tagName === "VIDEO") {
         return;
       }
       if (e.key === "ArrowRight") {
@@ -158,8 +160,16 @@ export function FicheProjetApplication(cle, actions) {
       return miniature;
     });
     remplirSlot(fragment, "miniatures", miniatures);
-    fragment.querySelector(".galerie__agrandir").addEventListener("click", C.handler_agrandir);
-    fragment.querySelector(".galerie__image").addEventListener("load", () => V.ajusterGalerie());
+    let agrandir = fragment.querySelector(".galerie__agrandir");
+    if (capture.video) {
+      // Vidéo : lecteur natif (plein écran compris) à la place du bouton « Agrandir »
+      let video = htmlToFragment(genericRenderer(templateVideo, capture)).firstElementChild;
+      video.addEventListener("loadedmetadata", () => V.ajusterGalerie());
+      agrandir.replaceWith(video);
+    } else {
+      agrandir.addEventListener("click", C.handler_agrandir);
+      fragment.querySelector(".galerie__image").addEventListener("load", () => V.ajusterGalerie());
+    }
     fragment.querySelector('[data-action="precedente"]').addEventListener("click", () => C.handler_capture(M.index - 1));
     fragment.querySelector('[data-action="suivante"]').addEventListener("click", () => C.handler_capture(M.index + 1));
     return fragment;
@@ -189,11 +199,13 @@ export function FicheProjetApplication(cle, actions) {
     let visionneur = galerie.querySelector(".galerie__visionneur");
     let hauteurLegende = visionneur.offsetHeight - capture.offsetHeight;
     let disponible = contenu.clientHeight - (hautDans(galerie) - hautDans(contenu)) - hauteurLegende - marge;
-    let image = capture.querySelector("img");
-    let ratio = image && image.naturalWidth ? image.naturalWidth / image.naturalHeight : 1.6;
+    let media = capture.querySelector("img, video");
+    let largeurMedia = media ? media.naturalWidth || media.videoWidth : 0;
+    let hauteurMedia = media ? media.naturalHeight || media.videoHeight : 0;
+    let ratio = largeurMedia ? largeurMedia / hauteurMedia : 1.6;
     // Image en hauteur (écran de téléphone, page longue) : léger défilement accepté pour qu'elle reste lisible
     let place = Math.max(disponible, 320) * (ratio < 1 ? 1.35 : 1);
-    let hauteurNaturelle = image && image.naturalHeight ? image.naturalHeight : place;
+    let hauteurNaturelle = hauteurMedia || place;
     let h = Math.min(capture.clientWidth / ratio, place, Math.max(hauteurNaturelle, 320));
     galerie.style.setProperty("--capture-h", Math.round(h) + "px");
   };

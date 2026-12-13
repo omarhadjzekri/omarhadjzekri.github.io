@@ -4,7 +4,8 @@
  * Le texte est dans contenu/projets.json (modifiable dans Pages CMS).
  * Chaque projet a une clé courte (cc, st…) utilisée partout : arbre de
  * l'explorateur, fiches, compétences, fichiers du terminal.
- * Les captures sont dans public/img/projets/<clé>/.
+ * Les captures sont dans public/img/projets/<clé>/. Une capture peut porter une
+ * vidéo (champ video, MP4) : l'image sert alors d'affiche et de miniature.
  * liens : adresses de la maquette (touche F) et du code (touche G) ; un lien
  * absent masque le bouton. libellesLiens remplace le texte par défaut du bouton.
  */
@@ -26,6 +27,7 @@ const PROJETS = Object.fromEntries(
 const CATEGORIES = [
   { id: "sites", libelle: "Sites web", icone: "i-code" },
   { id: "maquettes", libelle: "Maquettes UI", icone: "i-pen" },
+  { id: "graphisme", libelle: "Graphisme et motion", icone: "i-wave" },
 ].map((c) => ({ ...c, projets: LISTE.filter((p) => p.dossier === c.id).map((p) => p.cle) }));
 
 /** Textes par défaut des boutons de lien. */

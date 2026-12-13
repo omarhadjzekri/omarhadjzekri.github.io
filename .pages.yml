@@ -8,7 +8,7 @@ media:
     label: Captures des projets
     input: public/img/projets
     output: /img/projets
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, mp4]
     rename: safe
     maxsize: 15MB
 
@@ -95,6 +95,7 @@ content:
               values:
                 - { value: sites, label: Sites web }
                 - { value: maquettes, label: Maquettes UI }
+                - { value: graphisme, label: Graphisme et motion }
           - { name: nom, label: Nom du projet, type: string, required: true }
           - { name: badge, label: Badge (ex. SAé 3.01), type: string, required: true }
           - { name: code, label: Code court (ex. SAé 3.01, FIGMA), type: string, required: true }
@@ -136,7 +137,7 @@ content:
           - { name: etapes, label: Étapes, type: string, list: true }
           - name: captures
             label: Captures d'écran
-            description: "JPG, PNG ou WebP. Une grande capture est réduite automatiquement à la publication."
+            description: "JPG, PNG ou WebP, avec une vidéo MP4 en option. Une grande capture est réduite automatiquement à la publication."
             type: object
             list:
               collapsible:
@@ -149,6 +150,13 @@ content:
                 required: true
                 options:
                   media: captures
+              - name: video
+                label: Vidéo (facultative)
+                description: "MP4 (H.264), 15 Mo au plus. L'image ci-dessus sert alors d'affiche et de miniature."
+                type: file
+                options:
+                  media: captures
+                  extensions: [mp4]
               - name: legende
                 label: Légende
                 description: "Ce que montre l'image ; aussi lue par les lecteurs d'écran."

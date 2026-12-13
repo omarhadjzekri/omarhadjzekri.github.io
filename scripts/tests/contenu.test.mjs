@@ -52,6 +52,8 @@ const echecs = {
   "nom de projet vide": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.nom = " "; ecrire("projets", d); }, /projet 1 : le champ « Nom » est vide/],
   "image introuvable": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.captures[0].src = "/img/projets/cc/supprimee.jpg"; ecrire("projets", d); }, /capture 1 : le fichier « Image » .* introuvable/],
   "image hors du site": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.captures[0].src = "../package.json"; ecrire("projets", d); }, /introuvable/],
+  "vidéo introuvable": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.captures[0].video = "/img/projets/cc/absente.mp4"; ecrire("projets", d); }, /capture 1 : le fichier « Vidéo » .* introuvable/],
+  "vidéo pas en MP4": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.captures[0].video = p.captures[0].src; ecrire("projets", d); }, /la vidéo doit être en MP4/],
   "légende vide": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.captures[1].legende = ""; ecrire("projets", d); }, /capture 2 : le champ « Légende » est vide/],
   "lien non https": [({ lire, ecrire }) => { let [d, p] = projet(lire); p.liens.code = "http://exemple.fr"; ecrire("projets", d); }, /doit commencer par https:\/\//],
   "identifiant en double": [({ lire, ecrire }) => { let d = lire("projets"); d.projets[1].cle = d.projets[0].cle; ecrire("projets", d); }, /déjà pris/],

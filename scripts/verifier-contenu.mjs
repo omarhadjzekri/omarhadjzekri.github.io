@@ -12,7 +12,7 @@ const RACINE = path.resolve(process.argv[2] || ".");
 const CONTENU = path.join(RACINE, "src/data/contenu");
 const ICONES = ["i-user", "i-folder", "i-chart", "i-mail", "i-term", "i-code", "i-brace", "i-pen",
   "i-db", "i-wave", "i-bag", "i-ai", "i-radar", "i-logo"];
-const DOSSIERS = { sites: "Sites web", maquettes: "Maquettes UI" };
+const DOSSIERS = { sites: "Sites web", maquettes: "Maquettes UI", graphisme: "Graphisme et motion" };
 const erreurs = [];
 
 const vide = (v) => v === null || v === undefined || (typeof v === "string" && v.trim() === "");
@@ -86,6 +86,8 @@ if (projets) {
       exiger(c, { src: "Image", legende: "Légende" }, ouC);
       fichierPublic(c?.src, ouC, "Image");
       if (!vide(c?.src) && !/\.(webp|jpe?g|png)$/i.test(texte(c.src))) erreurs.push(`${ouC} : l'image doit être en JPG, PNG ou WebP.`);
+      fichierPublic(c?.video, ouC, "Vidéo");
+      if (!vide(c?.video) && !/\.mp4$/i.test(texte(c.video))) erreurs.push(`${ouC} : la vidéo doit être en MP4.`);
     });
     lienHttps(p?.liens?.maquette, ou, "maquette / site");
     lienHttps(p?.liens?.code, ou, "code");

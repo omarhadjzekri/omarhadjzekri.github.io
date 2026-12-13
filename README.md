@@ -84,7 +84,7 @@ français : le site en ligne ne bouge pas.
 | Pour… | Fichier (modifié par Pages CMS) |
 |---|---|
 | texte du profil, mail, liens, CV | `src/data/contenu/profil.json` |
-| projets (ordre, dossier, captures) | `src/data/contenu/projets.json` (+ captures dans `public/img/projets/`) |
+| projets (ordre, dossier, captures) | `src/data/contenu/projets.json` (+ captures dans `public/img/projets/` ; une capture peut porter une vidéo MP4, champ `video`, l'image servant d'affiche). Dossiers : Sites web, Maquettes UI, Graphisme et motion |
 | compétences | `src/data/contenu/competences.json` |
 | couleurs, polices | `src/styles/variables.css` |
 

@@ -2,6 +2,7 @@ import { genericRenderer, htmlToFragment } from "../../lib/utils.js";
 import { deuxChiffres } from "../../lib/format.js";
 import template from "./template.html?raw";
 import templateImage from "./image.html?raw";
+import templateVideo from "./video.html?raw";
 import "./style.css";
 
 /**
@@ -20,7 +21,7 @@ let M = {
 let C = {};
 
 /**
- * @param {Array<{src: string, legende: string}>} captures
+ * @param {Array<{src: string, legende: string, video?: string}>} captures
  * @param {number} index - Capture à montrer d'abord.
  */
 C.handler_ouvrir = function (captures, index) {
@@ -54,6 +55,9 @@ V.init = function () {
   V.racine.addEventListener("keydown", function (e) {
     // Les flèches et Échap restent dans la visionneuse (pas de raccourci du bureau)
     e.stopPropagation();
+    if (e.target.tagName === "VIDEO") {
+      return; // les flèches avancent dans la vidéo
+    }
     if (e.key === "ArrowRight") {
       C.handler_capture(M.index + 1);
     } else if (e.key === "ArrowLeft") {
@@ -77,8 +81,8 @@ V.ouvrir = function () {
 V.rafraichir = function () {
   let capture = M.captures[M.index];
   let corps = V.racine.querySelector(".visionneuse__corps");
-  let image = htmlToFragment(genericRenderer(templateImage, capture)).firstElementChild;
-  image.addEventListener("load", V.ajuster);
+  let image = htmlToFragment(genericRenderer(capture.video ? templateVideo : templateImage, capture)).firstElementChild;
+  image.addEventListener(capture.video ? "loadedmetadata" : "load", V.ajuster);
   corps.replaceChildren(image);
   corps.scrollTop = 0;
   V.ajuster();
@@ -95,25 +99,28 @@ V.rafraichir = function () {
  */
 V.ajuster = function () {
   let corps = V.racine.querySelector(".visionneuse__corps");
-  let image = corps.querySelector("img");
+  let image = corps.querySelector("img, video");
   let echelle = V.racine.querySelector('[data-action="echelle"]');
   echelle.setAttribute("aria-pressed", M.tailleReelle ? "true" : "false");
   echelle.textContent = M.tailleReelle ? "Ajuster à l'écran" : "Taille réelle";
-  if (!image || !image.naturalWidth) {
+  let largeurNaturelle = image ? image.naturalWidth || image.videoWidth : 0;
+  let hauteurNaturelle = image ? image.naturalHeight || image.videoHeight : 0;
+  if (!largeurNaturelle) {
     return;
   }
   let largeurDispo = corps.clientWidth - 32;
   let hauteurDispo = corps.clientHeight - 32;
-  let ratio = image.naturalWidth / image.naturalHeight;
+  let ratio = largeurNaturelle / hauteurNaturelle;
   let largeur;
   if (M.tailleReelle) {
-    largeur = image.naturalWidth;
-  } else if (ratio >= 1) {
+    largeur = largeurNaturelle;
+  } else if (ratio >= 1 || image.tagName === "VIDEO") {
+    // Une vidéo tient entière à l'écran (pas de défilement pendant la lecture)
     largeur = Math.min(largeurDispo, hauteurDispo * ratio);
   } else {
     largeur = Math.max(Math.min(480, largeurDispo), hauteurDispo * 1.8 * ratio);
   }
-  image.style.width = Math.round(Math.min(largeur, image.naturalWidth, largeurDispo)) + "px";
+  image.style.width = Math.round(Math.min(largeur, largeurNaturelle, largeurDispo)) + "px";
 };
 
 /**

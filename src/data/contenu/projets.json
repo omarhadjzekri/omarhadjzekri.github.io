@@ -482,6 +482,147 @@
       "liens": {
         "maquette": "https://www.figma.com/design/5uLpetG6ZiA5YfPUBbFGh2/Omar-HADJ-ZEKRI---Films-de-sport?node-id=0-1"
       }
+    },
+    {
+      "cle": "7f",
+      "dossier": "graphisme",
+      "nom": "Les 7 familles du graphisme",
+      "badge": "R3.10",
+      "code": "R3.10",
+      "type": "Projet universitaire",
+      "annee": "2026",
+      "icone": "i-pen",
+      "description": "Jeu de 7 familles : sept mouvements de l'histoire du graphisme, du Dadaïsme à la New Wave.",
+      "meta": [
+        {
+          "libelle": "Contexte",
+          "valeur": "R3.10 Culture artistique, BUT MMI 2e année"
+        },
+        {
+          "libelle": "Rôle",
+          "valeur": "Recherche, direction artistique, mise en page"
+        },
+        {
+          "libelle": "Durée",
+          "valeur": "4 semaines, novembre à décembre 2026"
+        },
+        {
+          "libelle": "Équipe",
+          "valeur": "Projet individuel"
+        }
+      ],
+      "objectif": "Un jeu de cartes de 7 familles où chaque famille est un mouvement de l'histoire du graphisme : quatre d'avant 1980, trois d'après.",
+      "resultat": "Dadaïsme, Futurisme, Style international, Pop art, Postmodernisme Memphis, graphisme à l'ère du postmodernisme et New Wave. Un gabarit commun, un dos par famille, des fichiers prêts à imprimer et une présentation façon Behance.",
+      "etapes": [
+        "Corpus et analyse des codes visuels de chaque mouvement",
+        "Trois pistes graphiques par famille, puis sélection argumentée",
+        "Carte test déclinée dans les 7 familles",
+        "Gabarit commun : recto et dos de chaque famille",
+        "Personnages générés par IA d'après les œuvres du corpus, puis mis en page",
+        "Export print CMJN, mockups et présentation Behance"
+      ],
+      "captures": [
+        {
+          "src": "img/projets/7f/01.webp",
+          "legende": "Mockup : père, mère et fils des 7 familles"
+        },
+        {
+          "src": "img/projets/7f/02.webp",
+          "legende": "Famille complète : Pop art"
+        },
+        {
+          "src": "img/projets/7f/03.webp",
+          "legende": "Famille Dadaïsme et son dos"
+        },
+        {
+          "src": "img/projets/7f/04.webp",
+          "legende": "Famille New Wave et son dos"
+        },
+        {
+          "src": "img/projets/7f/05.webp",
+          "legende": "Les 7 dos de cartes"
+        },
+        {
+          "src": "img/projets/7f/06.webp",
+          "legende": "Recherches : trois pistes pour le Dadaïsme"
+        },
+        {
+          "src": "img/projets/7f/07.webp",
+          "legende": "Mockup recto verso, graphisme postmoderne"
+        },
+        {
+          "src": "img/projets/7f/08.webp",
+          "legende": "Mockup : éventail des mères"
+        }
+      ],
+      "technos": [
+        "Direction artistique",
+        "Typographie",
+        "Photoshop",
+        "Print CMJN",
+        "IA générative"
+      ],
+      "liens": {}
+    },
+    {
+      "cle": "am",
+      "dossier": "graphisme",
+      "nom": "Amsterdam, affiche animée",
+      "badge": "R3.11",
+      "code": "R3.11",
+      "type": "Projet universitaire",
+      "annee": "2026",
+      "icone": "i-wave",
+      "description": "Affiche rétro d'Amsterdam animée en motion design : 15 secondes, format vertical, avec le son.",
+      "meta": [
+        {
+          "libelle": "Contexte",
+          "valeur": "R3.11 Motion design, BUT MMI 2e année"
+        },
+        {
+          "libelle": "Rôle",
+          "valeur": "Animation et montage son"
+        },
+        {
+          "libelle": "Rendu",
+          "valeur": "Décembre 2026"
+        },
+        {
+          "libelle": "Format",
+          "valeur": "Vidéo 1080 × 1920, 15 s"
+        }
+      ],
+      "objectif": "Animer l'affiche vectorielle d'un lieu touristique, avec un titre animé.",
+      "resultat": "Une animation de 15 secondes : bateaux et canard sur le canal, maisons qui apparaissent, passage du jour à la nuit et titre AMSTERDAM. Musique et bruitages montés à part.",
+      "etapes": [
+        "Illustration vectorielle découpée en calques (Illustrator)",
+        "Animation des calques par images clés",
+        "Titre animé",
+        "Montage son : musique et bruitages",
+        "Export vidéo MP4"
+      ],
+      "captures": [
+        {
+          "src": "img/projets/am/01.webp",
+          "video": "img/projets/am/animation.mp4",
+          "legende": "Vidéo de l'animation (15 s, avec son)"
+        },
+        {
+          "src": "img/projets/am/02.webp",
+          "legende": "Début : bateau sur le canal"
+        },
+        {
+          "src": "img/projets/am/03.webp",
+          "legende": "Fin : la nuit tombe"
+        }
+      ],
+      "technos": [
+        "Motion design",
+        "Illustrator",
+        "EffectCraft",
+        "FilmCraft"
+      ],
+      "liens": {}
     }
   ]
 }
